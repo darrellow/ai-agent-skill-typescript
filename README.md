@@ -1,16 +1,16 @@
-# TypeScript event decoding
+# TypeScript programming skill
 
-Use this skill when a typed application consumes JSON events from another service. It guides the agent through modeling tag-specific fields, handling older payloads, and testing runtime validation alongside static types.
+An agent skill for building and maintaining TypeScript applications and libraries. It covers API modeling, type inference, runtime validation, asynchronous behavior, module resolution, and consumer-facing tests.
 
-Point your agent to [SKILL.md](SKILL.md), or copy this entire directory to its skill search path as `ai-agent-skill-typescript`.
+Give your coding agent [SKILL.md](SKILL.md), or place this directory in its skill search path as `ai-agent-skill-typescript`. Keep the references and examples alongside the entry point.
 
-> Use ai-agent-skill-typescript to replace our invoice event cast with a decoder. Older queued events omit the optional flag and newer ones can explicitly send false.
+**Example request**
 
-With TypeScript 5 and Node.js available, check and run the [example](examples/decode-event.ts) from the root using a temporary output directory.
+> Use ai-agent-skill-typescript to simplify our request state API. Callers need typed access to data after success and the cause after failure. Update the current consumers and test both outcomes.
+
+The [JSON event decoding guide](references/json-event-decoding.md) demonstrates how to validate a tagged payload before exposing a union to callers. With TypeScript 5 and Node.js available, check and run its example from the repository root.
 
 ```sh
 out=$(mktemp -d)
 tsc --strict --exactOptionalPropertyTypes --target es2020 --outDir "$out" examples/decode-event.ts && node "$out/decode-event.js"
 ```
-
-The example exits successfully when valid events decode and invalid events produce the expected field errors.
